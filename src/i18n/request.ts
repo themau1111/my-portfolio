@@ -1,12 +1,12 @@
 import { getRequestConfig } from "next-intl/server";
 import { cookies } from "next/headers";
+import { getSafeLocale } from "./locales";
 
 export default getRequestConfig(async () => {
-  // Provide a static locale, fetch a user setting,
-  const locale = (await cookies()).get("NEXT_LOCALE")?.value || "en";
+  const locale = getSafeLocale((await cookies()).get("NEXT_LOCALE")?.value);
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: locale === "es" ? (await import("../../messages/es.json")).default : (await import("../../messages/en.json")).default,
   };
 });

@@ -6,7 +6,7 @@ import ScrollStars from "./ScrollStars";
 
 export default function ClientCanvas() {
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 1] }}>
+    <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 1] }}>
       <ScrollStars />
     </Canvas>
   );

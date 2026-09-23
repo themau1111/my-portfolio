@@ -44,7 +44,7 @@ const ScrollStars = React.memo(function ScrollStars() {
 
   return (
     <group ref={group}>
-      <Stars radius={120} depth={80} count={2500} factor={5} fade />
+      <Stars radius={110} depth={70} count={900} factor={4} fade />
     </group>
   );
 });

@@ -1,123 +1,61 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import React from "react";
 import { FaGithub, FaMusic, FaPlayCircle } from "react-icons/fa";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si";
+import { SiNextdotjs, SiReact, SiTailwindcss, SiTypescript } from "react-icons/si";
 
 export default function ProjectsSection() {
   const t = useTranslations();
+  const projects = [
+    {
+      title: t("projects.items.wedding.title"),
+      description: t("projects.items.wedding.description"),
+      detail: t("projects.items.wedding.detail"),
+      demo: "https://mauykary-wedding.vercel.app/",
+      repo: "https://github.com/themau1111/wedding-invitation",
+      preview: "wedding",
+      technologies: [<SiNextdotjs key="next" title="Next.js" />, <SiReact key="react" title="React" />, <SiTailwindcss key="tailwind" title="Tailwind CSS" />, <SiTypescript key="ts" title="TypeScript" />],
+    },
+    {
+      title: t("projects.items.musicaula.title"),
+      description: t("projects.items.musicaula.description"),
+      detail: t("projects.items.musicaula.detail"),
+      demo: "https://piano-app-seven.vercel.app/",
+      repo: "https://github.com/themau1111/piano-app",
+      preview: "musicaula",
+      technologies: [<SiNextdotjs key="next" title="Next.js" />, <SiReact key="react" title="React" />, <SiTailwindcss key="tailwind" title="Tailwind CSS" />, <SiTypescript key="ts" title="TypeScript" />, <FaMusic key="music" title="Music" />],
+    },
+  ];
 
   return (
-    <section className="px-8 py-20 max-w-6xl mx-auto">
-      <h2 className="text-2xl font-semibold mb-8 text-center">
-        {t("projects.title")}
-      </h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div className="bg-white/5 p-6 rounded-xl shadow hover:shadow-lg transition duration-300">
-          <h3 className="text-xl font-bold mb-2 text-white">
-            {t("projects.items.0.title")}
-          </h3>
-          <p className="text-gray-400 text-sm mb-3">
-            {t("projects.items.0.description")}
-          </p>
-          <div className="flex gap-3 text-lg text-cyan-300 mb-4">
-            <SiNextdotjs title="Next.js" />
-            <SiReact title="React" />
-            <SiTailwindcss title="Tailwind CSS" />
-            <SiTypescript title="TypeScript" />
-          </div>
-          <a
-            href="https://mauykary-wedding.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaPlayCircle />
-            {t("projects.demo")}
-          </a>
-
-          <a
-            href="https://github.com/themau1111/wedding-invitation"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center ml-4 gap-2 mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaGithub />
-            Repo
-          </a>
+    <section className="section-shell py-20" id="work">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="section-kicker">{t("projects.kicker")}</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t("projects.title")}</h2>
         </div>
-
-        <div className="bg-white/5 p-6 rounded-xl shadow hover:shadow-lg transition duration-300">
-          <h3 className="text-xl font-bold mb-2 text-white">
-            {t("projects.items.1.title")}
-          </h3>
-          <p className="text-gray-400 text-sm mb-3">
-            {t("projects.items.1.description")}
-          </p>
-          <div className="flex gap-3 text-lg text-cyan-300 mb-4">
-            <SiNextdotjs title="Next.js" />
-            <SiReact title="React" />
-            <SiTailwindcss title="Tailwind CSS" />
-            <SiTypescript title="TypeScript" />
-            <FaMusic />
-          </div>
-          <a
-            href="https://piano-app-seven.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaPlayCircle />
-            {t("projects.demo")}
-          </a>
-
-          <a
-            href="https://github.com/themau1111/piano-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center ml-4 gap-2 mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaGithub />
-            Repo
-          </a>
-        </div>
-
-        <div className="bg-white/5 p-6 rounded-xl shadow hover:shadow-lg transition duration-300">
-          <h3 className="text-xl font-bold mb-2 text-white">
-            {t("projects.items.2.title")}
-          </h3>
-          <p className="text-gray-400 text-sm mb-3">
-            {t("projects.items.2.description")}
-          </p>
-          <div className="flex gap-3 text-lg text-cyan-300 mb-4">
-            <SiReact title="React" />
-            <SiTypescript title="TypeScript" />
-          </div>
-          <a
-            href="https://example.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mr-4 mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaPlayCircle />
-            {t("projects.demo")}
-          </a>
-          <a
-            href="https://piano-app-seven.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-2 px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-500 transition"
-          >
-            <FaGithub />
-            Repo
-          </a>
-        </div>
+        <p className="max-w-md text-slate-400">{t("projects.description")}</p>
+      </div>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <article className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_24px_70px_rgba(14,165,233,0.12)] sm:p-8" key={project.title}>
+            <div className="absolute right-6 top-5 text-5xl font-semibold tracking-tighter text-white/[0.06]">0{index + 1}</div>
+            <div>
+              <div className={`project-preview project-preview--${project.preview}`} aria-hidden="true">
+                {project.preview === "wedding" ? <><span className="preview-heart">♡</span><span className="preview-line" /><span className="preview-dot" /></> : <><span className="preview-key" /><span className="preview-key" /><span className="preview-key" /><span className="preview-key preview-key--dark" /><span className="preview-note">♪</span></>}
+              </div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-200">{project.detail}</p>
+              <h3 className="mt-5 text-2xl font-semibold tracking-tight">{project.title}</h3>
+              <p className="mt-3 max-w-md leading-relaxed text-slate-300">{project.description}</p>
+              <div className="mt-6 flex flex-wrap gap-3 text-lg text-cyan-200" aria-label={t("projects.technologies")}>{project.technologies}</div>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a className="button-primary" href={project.demo} rel="noopener noreferrer" target="_blank"><FaPlayCircle aria-hidden="true" /> {t("projects.demo")} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>
+              <a className="button-secondary" href={project.repo} rel="noopener noreferrer" target="_blank"><FaGithub aria-hidden="true" /> {t("projects.repo")}</a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

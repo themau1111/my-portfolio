@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mauricio Lozano",
-  description: "My portfolio",
+  title: { default: "Mauricio Lozano — Frontend Developer", template: "%s | Mauricio Lozano" },
+  description: "Portfolio of Mauricio Lozano, frontend developer building thoughtful, fast digital experiences.",
+  robots: { index: true, follow: true },
 };
 
 export default async function RootLayout({
