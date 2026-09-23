@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FaGithub, FaMusic, FaPlayCircle } from "react-icons/fa";
 import { SiNextdotjs, SiReact, SiTailwindcss, SiTypescript } from "react-icons/si";
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ onProjectFocus }: { onProjectFocus: (index: number | null) => void }) {
   const t = useTranslations();
   const projects = [
     {
@@ -39,11 +39,12 @@ export default function ProjectsSection() {
       </div>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         {projects.map((project, index) => (
-          <article className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_24px_70px_rgba(14,165,233,0.12)] sm:p-8" key={project.title}>
+          <article className="group relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_24px_70px_rgba(14,165,233,0.12)] sm:p-8" key={project.title} onBlur={() => onProjectFocus(null)} onFocus={() => onProjectFocus(index)} onMouseEnter={() => onProjectFocus(index)} onMouseLeave={() => onProjectFocus(null)}>
             <div className="absolute right-6 top-5 text-5xl font-semibold tracking-tighter text-white/[0.06]">0{index + 1}</div>
             <div>
-              <div className={`project-preview project-preview--${project.preview}`} aria-hidden="true">
-                {project.preview === "wedding" ? <><span className="preview-heart">♡</span><span className="preview-line" /><span className="preview-dot" /></> : <><span className="preview-key" /><span className="preview-key" /><span className="preview-key" /><span className="preview-key preview-key--dark" /><span className="preview-note">♪</span></>}
+              <div className="project-preview" aria-label={t("projects.livePreview")}>
+                <iframe loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms allow-popups" src={project.demo} title={`${project.title} ${t("projects.livePreview")}`} />
+                <span className="preview-badge"><ExternalLink aria-hidden="true" className="h-3 w-3" /> {t("projects.live")}</span>
               </div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-200">{project.detail}</p>
               <h3 className="mt-5 text-2xl font-semibold tracking-tight">{project.title}</h3>

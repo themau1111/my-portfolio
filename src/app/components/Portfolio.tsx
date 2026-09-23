@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Globe2, Github, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -25,6 +26,7 @@ export default function Portfolio() {
   const locale = useLocale();
   const router = useRouter();
   const reduceMotion = useReducedMotion();
+  const [activeProject, setActiveProject] = useState<number | null>(null);
 
   const toggleLanguage = async () => {
     await setUserLocale(locale === "es" ? "en" : "es");
@@ -34,7 +36,7 @@ export default function Portfolio() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#06080e] text-white">
       <a className="skip-link" href="#content">{t("a11y.skip")}</a>
-      {!reduceMotion && <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"><ClientCanvas /></div>}
+      {!reduceMotion && <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"><ClientCanvas activeProject={activeProject} /></div>}
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 sm:px-8">
         <a className="font-semibold tracking-tight" href="#top" aria-label="Mauricio Lozano">ML<span className="text-cyan-300">.</span></a>
         <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex" aria-label={t("a11y.navigation")}>
@@ -66,7 +68,7 @@ export default function Portfolio() {
           </div>
         </section>
         <TechnologiesSection />
-        <ProjectsSection />
+        <ProjectsSection onProjectFocus={setActiveProject} />
         <ProcessSection />
         <ContactSection />
       </main>
