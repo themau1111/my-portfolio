@@ -21,7 +21,7 @@ export default function ProjectsSection({ onProjectFocus }: { onProjectFocus: (i
       title: t("projects.items.musicaula.title"),
       description: t("projects.items.musicaula.description"),
       detail: t("projects.items.musicaula.detail"),
-      demo: "https://piano-app-seven.vercel.app/",
+      demo: "https://musicaula.vercel.app/",
       repo: "https://github.com/themau1111/piano-app",
       preview: "musicaula",
       technologies: [<SiNextdotjs key="next" title="Next.js" />, <SiReact key="react" title="React" />, <SiTailwindcss key="tailwind" title="Tailwind CSS" />, <SiTypescript key="ts" title="TypeScript" />, <FaMusic key="music" title="Music" />],
