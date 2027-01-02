@@ -5,7 +5,7 @@ import type { ProjectId } from "./ProjectsSection";
 import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowDown, ArrowUpRight, Globe2, Github } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useNow, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { setUserLocale } from "@/services/locale";
 import ProjectsSection from "./ProjectsSection";
@@ -33,6 +33,7 @@ function subscribeMotion(update: () => void) {
 export default function Portfolio() {
   const t = useTranslations();
   const locale = useLocale();
+  const year = useNow().getUTCFullYear();
   const router = useRouter();
   const reduceMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => true);
   const [activeProject, setActiveProject] = useState<ProjectId | null>(null);
@@ -84,7 +85,7 @@ export default function Portfolio() {
         <ProcessSection />
         <ContactSection />
       </main>
-      <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8"><p>{t("rights")}</p><a className="inline-flex items-center gap-2 transition hover:text-cyan-200 focus-visible:text-cyan-200" href="#top">{t("footer.top")} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a></footer>
+      <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8"><p>{t("rights", { year })}</p><a className="inline-flex items-center gap-2 transition hover:text-cyan-200 focus-visible:text-cyan-200" href="#top">{t("footer.top")} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a></footer>
     </div>
   );
 }

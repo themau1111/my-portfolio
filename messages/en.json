@@ -89,5 +89,5 @@
   "footer": {
     "top": "Back to top"
   },
-  "rights": "© 2026 Mauricio Lozano. All rights reserved."
+  "rights": "© {year} Mauricio Lozano. All rights reserved."
 }
