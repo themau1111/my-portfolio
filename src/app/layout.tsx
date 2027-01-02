@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Mauricio Lozano — Frontend Developer", template: "%s | Mauricio Lozano" },
-  description: "Portfolio of Mauricio Lozano, frontend developer building thoughtful, fast digital experiences.",
+  title: { default: "Mauricio Lozano — Software Developer", template: "%s | Mauricio Lozano" },
+  description: "Mauricio Lozano, software developer based in Mexico. Explore my projects, the tools I use and how I work.",
   robots: { index: true, follow: true },
 };
 

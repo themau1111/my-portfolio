@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-const technologies = ["react", "next", "typescript", "tailwind", "three", "framer"] as const;
+const technologies = ["react", "next", "typescript", "tailwind", "three", "framer", "codex", "claude"] as const;
 
 export default function TechnologiesSection() {
   const t = useTranslations();
@@ -16,10 +16,9 @@ export default function TechnologiesSection() {
         </div>
         <p className="max-w-md text-slate-400">{t("technologies.description")}</p>
       </div>
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {technologies.map((technology, index) => (
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {technologies.map((technology) => (
           <li className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-4 text-slate-200 transition hover:border-cyan-300/40 hover:bg-cyan-300/5" key={technology}>
-            <span className="mr-3 text-xs text-cyan-200">0{index + 1}</span>
             {t(`technologies.list.${technology}`)}
           </li>
         ))}
